@@ -1,0 +1,15 @@
+.agents/
+.litellm_cache/
+__pycache__/
+*.pyc
+
+# Generated evaluation outputs and smoke artifacts
+eval_outputs/
+outputs/
+outputs_smoke/
+
+# Local checkpoint wrappers / symlinks to external model weights
+ckpt_wrappers/
+
+# Local tokenizer probe workspace
+tokenizer_probe.*/
