@@ -21,10 +21,4 @@ raise SystemExit(0 if task_name in registry else 1)
 PY
 }
 
-"$LIGHTEVAL_BIN" endpoint litellm ./lighteval_vllm.yaml "gsm8k|0,math_500|0" "${COMMON_ARGS[@]}" --output-dir ./eval_avg4
-if has_task "amc23"; then
-  "$LIGHTEVAL_BIN" endpoint litellm ./lighteval_vllm.yaml "amc23|0" "${COMMON_ARGS[@]}" --output-dir ./eval_avg16
-else
-  echo "Skipping amc23: task is not available in this lighteval installation." >&2
-fi
-"$LIGHTEVAL_BIN" endpoint litellm ./lighteval_vllm.yaml "aime24|0,aime25|0" "${COMMON_ARGS[@]}" --output-dir ./eval_avg32
+"$LIGHTEVAL_BIN" endpoint litellm ./lighteval_vllm_math500.yaml "math500|0,gsm8k|0" "${COMMON_ARGS[@]}" --output-dir ./eval_outputs/base_qwen2.5_1.5b_inst_math500_gsm8k

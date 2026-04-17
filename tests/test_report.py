@@ -3,7 +3,9 @@ from eval_prefix.report import (
     build_prompt_rows,
     compute_sample_rewards,
     mode_uses_arm_details,
+    scalar_metrics,
     sample_rows_from_details,
+    summarize_lighteval_results,
     summarize_grouped_rewards,
 )
 
@@ -18,6 +20,11 @@ def test_summarize_grouped_rewards_computes_oracle_fields():
     summary = summarize_grouped_rewards([0, 0, 1, 0], "oracle_best_of_8_prefixes")
     assert summary["oracle_reward"] == 1
     assert summary["best_prefix_id"] == 2
+
+
+def test_scalar_metrics_skips_stderr():
+    metrics = scalar_metrics({"avg@n:n=8": 0.5, "avg@n:n=8_stderr": 0.1, "pass@k:k=1&n=8": 0.75})
+    assert metrics == {"avg@n:n=8": 0.5, "pass@k:k=1&n=8": 0.75}
 
 
 def test_mode_uses_arm_details_is_false_for_fixed_prefix():
@@ -93,7 +100,7 @@ def test_build_prompt_rows_and_summary_for_random_prefix():
 def test_build_experiment_summary_for_fixed_prefix_uses_lighteval_runs():
     summary = build_experiment_summary(
         prompt_rows=[],
-        lighteval_runs=[{"task_spec": "eval_prefix_gsm8k|0", "metric_name": "extractive_match", "metric_value": 0.4}],
+        lighteval_runs=[{"task_spec": "eval_prefix_gsm8k|0", "metrics": {"avg@n:n=8": 0.4, "pass@k:k=1&n=8": 0.6}, "avg8": 0.4, "pass8": 0.6}],
         task="gsm8k",
         mode="fixed_prefix",
         model_name="openai/test-model",
@@ -101,5 +108,24 @@ def test_build_experiment_summary_for_fixed_prefix_uses_lighteval_runs():
         seed=1234,
     )
     assert summary["num_runs"] == 1
-    assert summary["lighteval_runs"][0]["metric_value"] == 0.4
+    assert summary["lighteval_runs"][0]["avg8"] == 0.4
+    assert summary["avg8_mean"] == 0.4
+    assert summary["pass8_mean"] == 0.6
     assert "num_prompts" not in summary
+
+
+def test_summarize_lighteval_results_keeps_avg8_and_pass8():
+    summary = summarize_lighteval_results(
+        {
+            "results": {
+                "eval_prefix_gsm8k|0": {
+                    "avg@n:n=8": 0.4,
+                    "pass@k:k=8&n=8": 0.6,
+                    "pass@k:k=8&n=8_stderr": 0.01,
+                }
+            }
+        },
+        "eval_prefix_gsm8k|0",
+    )
+    assert summary["avg8"] == 0.4
+    assert summary["pass8"] == 0.6

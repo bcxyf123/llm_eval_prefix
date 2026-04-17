@@ -1,6 +1,7 @@
 from eval_prefix.client import (
     LightevalInvocationError,
     build_lighteval_command,
+    normalize_litellm_model_name,
     run_lighteval_command,
     write_model_config,
 )
@@ -35,7 +36,13 @@ def test_write_model_config_writes_endpoint_settings(tmp_path):
     assert "model_name: openai/test-model" in text
     assert "base_url: http://127.0.0.1:8000/v1" in text
     assert "extractive_match:" in text
+    assert "avg@n:" in text
     assert "num_samples: 8" in text
+
+
+def test_normalize_litellm_model_name_adds_openai_prefix():
+    assert normalize_litellm_model_name("qwen2.5-1.5b-instruct") == "openai/qwen2.5-1.5b-instruct"
+    assert normalize_litellm_model_name("openai/qwen2.5-1.5b-instruct") == "openai/qwen2.5-1.5b-instruct"
 
 
 def test_run_lighteval_command_raises_structured_error():
