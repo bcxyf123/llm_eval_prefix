@@ -1,0 +1,9 @@
+# First 8 non-empty, non-comment lines are used.
+Reasoning Strategy: Introduce variables explicitly, write down the governing equations or identities, and solve through exact symbolic manipulation. Prefer precise derivation over heuristic guessing.
+Reasoning Strategy: Partition the problem into exhaustive, mutually exclusive cases. Solve each case carefully, rule out impossible ones, and combine the valid conclusions.
+Reasoning Strategy: Transform the problem into an equivalent but simpler form. Use substitution, reparameterization, factorization, or an alternative representation if it exposes the structure.
+Reasoning Strategy: Look for an invariant, symmetry, conserved quantity, or monotonic property. Re-express the problem around that structure before solving.
+Reasoning Strategy: Examine small, boundary, or special cases to discover a pattern or conjecture. Then generalize it and verify it rigorously for the full problem.
+Reasoning Strategy: List the strongest constraints first and use them to eliminate impossible values, configurations, or structures before detailed computation.
+Reasoning Strategy: Construct the required object, value, or configuration explicitly when possible, and then prove that the construction satisfies all conditions.
+Reasoning Strategy: Focus on an extreme case, maximal or minimal element, or assume the opposite of the target claim and derive a contradiction to force the solution.

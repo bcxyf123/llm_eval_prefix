@@ -15,11 +15,12 @@ pass_k_math500 = 8
 num_samples_amc = 16
 pass_k_amc = 16
 
-num_samples_aime = 32
-pass_k_aime = 32
+num_samples_aime = 16
+pass_k_aime = 16
+
 
 def make_verl_query(question):
-    return [{"role": "user", "content": question + " " + instruction_following}]
+    return question + " " + instruction_following
 
 
 def metrics_math500():
@@ -28,12 +29,14 @@ def metrics_math500():
         Metrics.avg_at_n_math(sample_params={"n": num_samples_math500}),
     ]
 
+
 def metrics_amc():
     return [
         Metrics.pass_at_k_math(sample_params={"k": pass_k_amc, "n": num_samples_amc}),
         Metrics.avg_at_n_math(sample_params={"n": num_samples_amc}),
     ]
-    
+
+
 def metrics_aime():
     return [
         Metrics.pass_at_k_math(sample_params={"k": pass_k_aime, "n": num_samples_aime}),

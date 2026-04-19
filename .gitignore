@@ -7,6 +7,8 @@ __pycache__/
 eval_outputs/
 outputs/
 outputs_smoke/
+tasks/fixed_prefix_manifests/
+tasks/random_prefix_manifests/
 
 # Local checkpoint wrappers / symlinks to external model weights
 ckpt_wrappers/
