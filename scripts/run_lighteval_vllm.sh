@@ -16,5 +16,5 @@ raise SystemExit(0 if task_name in registry else 1)
 PY
 }
 
-"$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_math500.yaml "math_500_verl|0,gsm8k_verl|0" --custom-tasks /root/autodl-tmp/test/tasks/verl_math500.py --save-details --output-dir ./eval_outputs/grpo_qwen2.5_1.5b_inst_math
-# "$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_aime.yaml "amc23_verl|0,aime24_verl|0,aime25_verl|0" --custom-tasks /root/autodl-tmp/test/tasks/verl_math500.py --save-details --output-dir ./eval_outputs/grpo_qwen2.5_1.5b_inst_aime
+"$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_math500.yaml "math_500_verl|0,gsm8k_verl|0" --custom-tasks tasks/verl_math500.py --save-details --output-dir ./eval_outputs/qwen2.5_1.5b_independent_random_math
+"$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_aime.yaml "amc23_verl|0,aime24_verl|0,aime25_verl|0" --custom-tasks tasks/verl_math500.py --save-details --output-dir ./eval_outputs/qwen2.5_1.5b_independent_random_aime

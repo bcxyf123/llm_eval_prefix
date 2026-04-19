@@ -34,12 +34,19 @@ def metric_value(metric: dict) -> float:
 
 
 def collect_detail_rows(details_dir: Path) -> list[dict]:
+    parquet_paths = sorted(details_dir.rglob("*.parquet"))
+    if not parquet_paths:
+        raise ValueError(f"No parquet detail files found under {details_dir}.")
+
+    run_dirs = sorted({path.parent for path in parquet_paths})
+    if len(run_dirs) > 1:
+        latest_run_dir = max(run_dirs, key=lambda path: path.name)
+        parquet_paths = [path for path in parquet_paths if path.parent == latest_run_dir]
+
     rows = []
-    for path in sorted(details_dir.rglob("*.parquet")):
+    for path in parquet_paths:
         dataset = load_dataset("parquet", data_files=str(path), split="train")
         rows.extend(dataset)
-    if not rows:
-        raise ValueError(f"No parquet detail files found under {details_dir}.")
     return rows
 
 
