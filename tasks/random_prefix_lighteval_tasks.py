@@ -8,6 +8,13 @@ from lighteval.metrics.metrics import Metrics
 from lighteval.tasks.lighteval_task import LightevalTask, LightevalTaskConfig
 from lighteval.tasks.requests import Doc
 
+try:
+    import litellm
+
+    litellm.suppress_debug_info = True
+except Exception:
+    pass
+
 
 ROOT = Path(__file__).resolve().parent
 PREFIX_POOL_PATH = ROOT / "fixed_prefix_pool.txt"

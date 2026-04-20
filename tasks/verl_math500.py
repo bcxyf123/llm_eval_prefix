@@ -1,3 +1,5 @@
+import os
+
 from inspect_ai.dataset import Sample
 from inspect_ai.scorer import model_graded_fact
 from inspect_ai.solver import generate, prompt_template
@@ -6,8 +8,16 @@ from lighteval.metrics.metrics import Metrics
 from lighteval.tasks.lighteval_task import LightevalTaskConfig
 from lighteval.tasks.requests import Doc
 
+try:
+    import litellm
+
+    litellm.suppress_debug_info = True
+except Exception:
+    pass
+
 
 instruction_following = "Let's think step by step and output the final answer within \\boxed{}."
+GENERATE_CACHE = os.environ.get("INSPECT_GENERATE_CACHE", "").lower() in {"1", "true", "yes"}
 
 num_samples_math500 = 8
 pass_k_math500 = 8
@@ -115,7 +125,7 @@ math_500_verl = LightevalTaskConfig(
     metrics=metrics_math500(),
     version=0,
     sample_fields=math_record_to_sample,
-    solver=[prompt_template("{prompt}"), generate(cache=True)],
+    solver=[prompt_template("{prompt}"), generate(cache=GENERATE_CACHE)],
     scorer=model_graded_fact(),
 )
 
@@ -134,7 +144,7 @@ gsm8k_verl = LightevalTaskConfig(
     metrics=metrics_math500(),
     stop_sequence=["Question:"],
     version=0,
-    solver=[prompt_template("{prompt}"), generate(cache=True)],
+    solver=[prompt_template("{prompt}"), generate(cache=GENERATE_CACHE)],
 )
 
 
@@ -151,7 +161,7 @@ aime24_verl = LightevalTaskConfig(
     generation_size=32768,
     metrics=metrics_aime(),
     version=0,
-    solver=[prompt_template("{prompt}"), generate(cache=True)],
+    solver=[prompt_template("{prompt}"), generate(cache=GENERATE_CACHE)],
 )
 
 
@@ -168,7 +178,7 @@ aime25_verl = LightevalTaskConfig(
     generation_size=32768,
     metrics=metrics_aime(),
     version=0,
-    solver=[prompt_template("{prompt}"), generate(cache=True)],
+    solver=[prompt_template("{prompt}"), generate(cache=GENERATE_CACHE)],
 )
 
 
@@ -185,7 +195,7 @@ amc23_verl = LightevalTaskConfig(
     generation_size=32768,
     metrics=metrics_amc(),
     version=0,
-    solver=[prompt_template("{prompt}"), generate(cache=True)],
+    solver=[prompt_template("{prompt}"), generate(cache=GENERATE_CACHE)],
 )
 
 
