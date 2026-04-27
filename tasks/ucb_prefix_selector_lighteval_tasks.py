@@ -109,9 +109,9 @@ class UCBPrefixSelector:
         return last_hidden @ self.projector_matrix
 
     def score_arms(self, feature: np.ndarray) -> np.ndarray:
-        exploitation = self.theta @ feature
-        uncertainty = np.sqrt(np.einsum("i,aij,j->a", feature, self.a_inv, feature).clip(min=0.0))
-        return exploitation + self.arm_alphas * uncertainty
+        # Offline selection uses only the learned reward estimate; exploration
+        # uncertainty is unnecessary once the policy is no longer collecting data.
+        return self.theta @ feature
 
     def select(self, question: str) -> dict:
         self.num_selected += 1
