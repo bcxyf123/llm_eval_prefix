@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-vllm serve /root/autodl-tmp/ckpts/Qwen2.5-1.5B-Instruct \
+MODEL_PATH="${MODEL_PATH:?Set MODEL_PATH to the local model checkpoint directory}"
+vllm serve "$MODEL_PATH" \
   --host 0.0.0.0 \
   --port 8000 \
   --dtype bfloat16 \

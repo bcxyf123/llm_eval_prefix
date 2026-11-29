@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-/root/miniconda3/envs/lighteval/bin/lighteval}"
-LIGHTEVAL_PYTHON="${LIGHTEVAL_PYTHON:-/root/miniconda3/envs/lighteval/bin/python}"
+LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-lighteval}"
+LIGHTEVAL_PYTHON="${LIGHTEVAL_PYTHON:-python}"
 MAX_SAMPLES="${MAX_SAMPLES:-}"
 OUTPUT_DIR="${OUTPUT_DIR:-./eval_outputs/base_qwen2.5_1.5b_inst_math_random_prefix}"
 

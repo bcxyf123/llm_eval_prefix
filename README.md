@@ -8,8 +8,8 @@ server under four paradigms:
 - `random_prefix`
 - `oracle_best_of_8_prefixes`
 
-The implementation is organized under [`eval_prefix`](/root/autodl-tmp/test/eval_prefix)
-and follows the plan in [`tmp.md`](/root/autodl-tmp/test/tmp.md).
+The implementation is organized under `eval_prefix`
+and follows the plan in [`tmp.md`](tmp.md).
 
 Key behavior:
 
@@ -21,7 +21,7 @@ Key behavior:
 Direct runner shape:
 
 ```bash
-/root/miniconda3/envs/lighteval/bin/python -m eval_prefix.run_eval \
+python -m eval_prefix.run_eval \
   --task gsm8k \
   --mode no_prefix \
   --model-name qwen2.5-1.5b-instruct \
@@ -33,8 +33,8 @@ Direct runner shape:
 
 Smoke scripts:
 
-- [`run_eval_prefix_qwen25.sh`](/root/autodl-tmp/test/run_eval_prefix_qwen25.sh)
-- [`run_eval_prefix_ucb.sh`](/root/autodl-tmp/test/run_eval_prefix_ucb.sh)
+- `scripts/run_lighteval_vllm.sh`
+- `scripts/run_lighteval_vllm_ucb_prefix_selector.sh`
 
 Examples:
 

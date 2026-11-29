@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-/root/miniconda3/envs/lighteval/bin/lighteval}"
-LIGHTEVAL_PYTHON="${LIGHTEVAL_PYTHON:-/root/miniconda3/envs/lighteval/bin/python}"
+LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-lighteval}"
+LIGHTEVAL_PYTHON="${LIGHTEVAL_PYTHON:-python}"
 MAX_SAMPLES="${MAX_SAMPLES:-}"
 
 
@@ -18,4 +18,4 @@ PY
 }
 
 "$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_math500.yaml "math_500_fixed_prefix|0,gsm8k_fixed_prefix|0" --custom-tasks tasks/fixed_prefix_lighteval_tasks.py --save-details --output-dir ./eval_outputs/base_qwen2.5_1.5b_inst_math_fixed_prefix
-# "$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_aime.yaml "amc23_verl|0,aime24_verl|0,aime25_verl|0" --custom-tasks /root/autodl-tmp/test/tasks/verl_math500.py --save-details --output-dir ./eval_outputs/base_qwen2.5_1.5b_inst_aime
+# "$LIGHTEVAL_BIN" endpoint litellm scripts/configs/lighteval_vllm_aime.yaml "amc23_verl|0,aime24_verl|0,aime25_verl|0" --custom-tasks tasks/verl_math500.py --save-details --output-dir ./eval_outputs/base_qwen2.5_1.5b_inst_aime

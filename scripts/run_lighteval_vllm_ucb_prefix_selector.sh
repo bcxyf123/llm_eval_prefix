@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-/root/miniconda3/envs/lighteval/bin/lighteval}"
-UCB_PREFIX_STATE_PATH="${UCB_PREFIX_STATE_PATH:-/root/autodl-tmp/llm_eval/tmp/ucb_prefix_state.pt}"
-UCB_FEATURE_MODEL_PATH="${UCB_FEATURE_MODEL_PATH:-/root/autodl-tmp/models/grpo-qwen2.5-1.5b-contextual-ucb_v1_step_42}"
+LIGHTEVAL_BIN="${LIGHTEVAL_BIN:-lighteval}"
+UCB_PREFIX_STATE_PATH="${UCB_PREFIX_STATE_PATH:-./tmp/ucb_prefix_state.pt}"
+UCB_FEATURE_MODEL_PATH="${UCB_FEATURE_MODEL_PATH:?Set UCB_FEATURE_MODEL_PATH to the local feature-model directory}"
 UCB_FEATURE_DEVICE="${UCB_FEATURE_DEVICE:-cuda}"
 OUTPUT_DIR="${OUTPUT_DIR:-./eval_outputs/qwen2.5_1.5b_contextual_ucb_v1_step_42_ucb_prefix_selector}"
 MAX_SAMPLES="${MAX_SAMPLES:-}"

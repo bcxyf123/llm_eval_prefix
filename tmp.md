@@ -850,7 +850,7 @@ The key correction is this:
   - collecting run artifacts
   - computing cross-run aggregate metrics such as true random-prefix `pass@8` and oracle best-of-8
 - The existing workspace scripts show two important concrete facts:
-  - the `lighteval` environment lives at `/root/miniconda3/envs/lighteval`
+  - the `lighteval` environment lives at `<LIGHTEVAL_ENV>`
   - local OpenAI-compatible `vLLM` endpoints are already used through `base_url=http://127.0.0.1:<port>/v1` and `api_key=EMPTY`
 
 ### Experimental Contract
@@ -903,7 +903,7 @@ These must be fixed before trusting any reported metric.
 
 **Implementation notes:**
 
-- The first step should be an environment inspection pass inside `/root/miniconda3/envs/lighteval/bin/python` to determine whether prompt injection is easier through Python hooks or through generated YAML/config plus CLI execution.
+- The first step should be an environment inspection pass inside `python` to determine whether prompt injection is easier through Python hooks or through generated YAML/config plus CLI execution.
 - Prefer reusing the existing `lighteval endpoint litellm` execution path already proven by `run_lighteval_qwen25_instruct.sh` and `run_lighteval_vllm.sh`.
 - The integration must remain deterministic for a fixed split, seed, and `max_examples`.
 
@@ -1102,7 +1102,7 @@ These must be fixed before trusting any reported metric.
   - `run_vllm_server.sh`
   - `run_lighteval_qwen25_instruct.sh`
   - `run_lighteval_vllm.sh`
-- [ ] Use `/root/miniconda3/envs/lighteval/bin/python` explicitly for the runner scripts
+- [ ] Use `python` explicitly for the runner scripts
 - [ ] Add one script per known endpoint profile:
   - Qwen2.5-1.5B-Instruct on port `8001`
   - patched UCB-style checkpoint on port `8000`
@@ -1113,7 +1113,7 @@ These must be fixed before trusting any reported metric.
 
 ```bash
 MAX_EXAMPLES=20 OUTPUT_ROOT=./outputs_smoke \
-/root/miniconda3/envs/lighteval/bin/python -m eval_prefix.run_eval \
+python -m eval_prefix.run_eval \
   --task gsm8k \
   --mode random_prefix \
   --model-name qwen2.5-1.5b-instruct \

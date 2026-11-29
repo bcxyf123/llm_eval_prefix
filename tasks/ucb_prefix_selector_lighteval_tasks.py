@@ -14,7 +14,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parent
 DEFAULT_STATE_PATH = ROOT.parent / "tmp" / "ucb_prefix_state.pt"
 PREFIX_POOL_PATH = ROOT / "fixed_prefix_pool.txt"
-DEFAULT_FEATURE_MODEL_PATH = "/root/autodl-tmp/models/grpo-qwen2.5-1.5b-contextual-ucb_v1_step_42"
+DEFAULT_FEATURE_MODEL_PATH = "<SET_UCB_FEATURE_MODEL_PATH>"
 DEFAULT_FEATURE_DEVICE = "cuda"
 
 INSTRUCTION = "Let's think step by step and output the final answer within \\boxed{}."

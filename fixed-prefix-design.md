@@ -14,7 +14,7 @@
 
 - The base evaluation file already exists and should not be modified.
 - This plan only covers the fixed-prefix test, not the random-prefix test.
-- New files must be created under `C:\Users\csyfxu\codex_generations`.
+- New files must be created under `<PROJECT_ROOT>`.
 - The fixed-prefix condition uses exactly 8 prefixes selected deterministically from a text prompt pool.
 - The model was trained with verl-style chat prompts:
 
@@ -43,7 +43,7 @@
 
 Create:
 
-- `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
+- `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
 
 Responsibility:
 
@@ -55,7 +55,7 @@ Responsibility:
 
 Create later or reuse existing:
 
-- `C:\Users\csyfxu\codex_generations\fixed_prefix_pool.txt`
+- `<PROJECT_ROOT>\fixed_prefix_pool.txt`
 
 Responsibility:
 
@@ -64,7 +64,7 @@ Responsibility:
 
 Create later if not already present:
 
-- `C:\Users\csyfxu\codex_generations\score_prefix_results.py`
+- `<PROJECT_ROOT>\score_prefix_results.py`
 
 Responsibility:
 
@@ -86,7 +86,7 @@ Do not modify:
 ### Task 1: Add Constants And Minimal Helpers
 
 **Files:**
-- Create: `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
+- Create: `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Create the file with imports and constants**
 
@@ -215,7 +215,7 @@ print(prefixes)
 ### Task 2: Add Minimal Dataset-Specific Accessors
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
+- Modify: `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Add answer extraction helpers**
 
@@ -314,8 +314,8 @@ If a dataset schema differs, fix only that dataset spec. Do not add fallback log
 ### Task 3: Add A Manifest Builder
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
-- Creates at runtime: `C:\Users\csyfxu\codex_generations\fixed_prefix_manifests\*.jsonl`
+- Modify: `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
+- Creates at runtime: `<PROJECT_ROOT>\fixed_prefix_manifests\*.jsonl`
 
 - [ ] **Step 1: Add `manifest_path`**
 
@@ -421,7 +421,7 @@ The manifest path is printed and the first row contains prompt, answer, problem_
 ### Task 4: Add Prompt Function And Task Factory
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
+- Modify: `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Add `fixed_prefix_prompt`**
 
@@ -531,7 +531,7 @@ If `specific` does not appear in inspect output, continue but verify it appears 
 ### Task 5: Validate End-To-End Generation On A Small Sample
 
 **Files:**
-- Uses: `C:\Users\csyfxu\codex_generations\fixed_prefix_lighteval_tasks.py`
+- Uses: `<PROJECT_ROOT>\fixed_prefix_lighteval_tasks.py`
 - Uses: existing `litellm_vllm.yaml`
 
 - [ ] **Step 1: Confirm vLLM server is running**
@@ -604,7 +604,7 @@ Expected:
 ### Task 6: Plan The Scoring Script Interface
 
 **Files:**
-- Create later: `C:\Users\csyfxu\codex_generations\score_prefix_results.py`
+- Create later: `<PROJECT_ROOT>\score_prefix_results.py`
 
 This script is needed because LightEval's built-in `pass@k` is not the correct grouping for fixed-prefix attempts.
 
@@ -716,7 +716,7 @@ amc23_fixed_prefix      ...
 - Do not create abstractions for the future random-prefix file.
 - Do not add fallback schemas beyond the five datasets listed in `DATASET_SPECS`.
 - Do not add CLI argument parsing unless needed later.
-- Do not write manifests outside `C:\Users\csyfxu\codex_generations`.
+- Do not write manifests outside `<PROJECT_ROOT>`.
 - Every helper should have one reason to exist:
   - prefix loading
   - prompt construction

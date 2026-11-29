@@ -14,7 +14,7 @@
 
 - This plan only covers the random-prefix condition.
 - The base and fixed-prefix evaluation files should not be modified.
-- New files must be created under `C:\Users\csyfxu\codex_generations`.
+- New files must be created under `<PROJECT_ROOT>`.
 - The prefix pool is a text file with one prefix per line.
 - For each problem, sample exactly 8 prefixes from the pool.
 - Sampling is deterministic given a seed.
@@ -41,7 +41,7 @@
 
 Create:
 
-- `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 
 Responsibility:
 
@@ -53,11 +53,11 @@ Responsibility:
 
 Reuse:
 
-- `C:\Users\csyfxu\codex_generations\fixed_prefix_pool.txt` if the same prompt pool should be used.
+- `<PROJECT_ROOT>\fixed_prefix_pool.txt` if the same prompt pool should be used.
 
 Or create:
 
-- `C:\Users\csyfxu\codex_generations\random_prefix_pool.txt`
+- `<PROJECT_ROOT>\random_prefix_pool.txt`
 
 Responsibility:
 
@@ -66,7 +66,7 @@ Responsibility:
 
 Create later if not already shared:
 
-- `C:\Users\csyfxu\codex_generations\score_prefix_results.py`
+- `<PROJECT_ROOT>\score_prefix_results.py`
 
 Responsibility:
 
@@ -86,7 +86,7 @@ Do not modify:
 ### Task 1: Add Imports, Constants, And Prefix Loading
 
 **Files:**
-- Create: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- Create: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Create the file with imports**
 
@@ -178,7 +178,7 @@ exit code 0
 ### Task 2: Sample 8 Prefixes Per Problem Reproducibly
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- Modify: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Add a stable per-problem seed helper**
 
@@ -276,7 +276,7 @@ print([x["prefix_id"] for x in c])
 ### Task 3: Mirror The Fixed-Prefix Dataset Coverage
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- Modify: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Add answer helpers**
 
@@ -373,8 +373,8 @@ Each dataset prints "ok" with a non-empty question and answer
 ### Task 4: Build Expanded JSONL Rows
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
-- Creates at runtime: `C:\Users\csyfxu\codex_generations\random_prefix_manifests\*.jsonl`
+- Modify: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
+- Creates at runtime: `<PROJECT_ROOT>\random_prefix_manifests\*.jsonl`
 
 - [ ] **Step 1: Add `manifest_path`**
 
@@ -512,7 +512,7 @@ The same eight prefix ids are printed
 ### Task 5: Add Prompt Function And Task Config Factory
 
 **Files:**
-- Modify: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- Modify: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 
 - [ ] **Step 1: Add `random_prefix_prompt`**
 
@@ -620,7 +620,7 @@ Expected:
 ### Task 6: Validate End-To-End Generation
 
 **Files:**
-- Uses: `C:\Users\csyfxu\codex_generations\random_prefix_lighteval_tasks.py`
+- Uses: `<PROJECT_ROOT>\random_prefix_lighteval_tasks.py`
 - Uses: existing `litellm_vllm.yaml`
 
 - [ ] **Step 1: Confirm vLLM server is reachable**
@@ -694,7 +694,7 @@ Expected:
 ### Task 7: Keep Grouped Metrics Consistent
 
 **Files:**
-- Reuse: `C:\Users\csyfxu\codex_generations\score_prefix_results.py`
+- Reuse: `<PROJECT_ROOT>\score_prefix_results.py`
 
 - [ ] **Step 1: Use the same scorer as fixed-prefix**
 
@@ -790,7 +790,7 @@ amc23_random_prefix     ...
 - Do not add multi-seed orchestration yet.
 - Do not add replacement sampling unless explicitly needed.
 - Do not add fallback dataset schemas.
-- Do not write manifests outside `C:\Users\csyfxu\codex_generations`.
+- Do not write manifests outside `<PROJECT_ROOT>`.
 - Every helper should have one reason to exist:
   - prefix loading
   - deterministic sampling
